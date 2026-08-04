@@ -1,0 +1,59 @@
+# ---- Secrets — NEVER commit ----
+.env
+.env.*
+*.key
+*_secret*
+credentials.json
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+wheels/
+.installed.cfg
+.Python
+.venv/
+venv/
+env/
+ENV/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ---- Node ----
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+.pnpm-store/
+
+# ---- Data files (personas, batch outputs — keep the corpus out of git) ----
+*.parquet
+*.csv
+*.tsv
+*.feather
+*.arrow
+*.sqlite
+data/
+datasets/
+*/groups/
+gate_*.json
+prereg_frozen.json
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

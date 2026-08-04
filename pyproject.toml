@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hypothesis-engine"
+version = "0.1.0"
+description = "Reusable, standalone components of the AgentSociety² adversarially-gated hypothesis engine: dataset-agnostic personas, an adversarial gate panel, and integrity utilities (disjointness, drift-guard, reasoning-off)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Zifeng Xiong" }]
+keywords = [
+    "llm-agents",
+    "simulation",
+    "hypothesis-generation",
+    "adversarial-review",
+    "research-integrity",
+    "population-health",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Scientific/Engineering",
+]
+# The core (personas, disjoint, driftguard, reasoning_off, the vote rule + loop) has
+# NO required third-party dependencies. The extras below are optional:
+#   - `openai` is only needed to actually call an auditor endpoint (gate_panel.run_panel);
+#     the vote rule and gate loop work without it.
+#   - `pandas` is only needed for the file loader in personas.NemotronSGSource; you can
+#     build a TabularPersonaSource from any dict-row iterable without it.
+dependencies = []
+
+[project.optional-dependencies]
+gate = ["openai>=1.0"]
+data = ["pandas"]
+all = ["openai>=1.0", "pandas"]
+
+[tool.setuptools]
+packages = ["engine"]
