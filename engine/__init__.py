@@ -14,7 +14,7 @@ from __future__ import annotations
 import importlib
 from typing import Any
 
-__all__ = ["personas", "disjoint", "driftguard", "reasoning_off", "gate_panel"]
+__all__ = ["personas", "disjoint", "driftguard", "reasoning_off", "gate_panel", "answer_parser"]
 __version__ = "0.1.0"
 
 

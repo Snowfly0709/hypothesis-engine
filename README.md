@@ -86,6 +86,9 @@ call for personas, disjointness, drift-guard, reasoning-off, and the gate panel.
 - `engine/disjoint.py` — confirmatory ∅ verification + CLI.
 - `engine/driftguard.py` — the batch == pre-registration byte-identical guard.
 - `engine/reasoning_off.py` — the reasoning-off (Patch #7) config for local subjects.
+- `engine/answer_parser.py` — robust subject-answer parsing (recover the ~10% of coding
+  failures that are parser-strictness), bail detection + a constrained re-query, and the
+  exclude-not-guess integrity rule. See [docs/HARNESS.md](docs/HARNESS.md).
 - `engine/gate_panel.py` — the vendor-agnostic adversarial gate panel, deterministic vote
   rule, and the bounded ≤3-round gate loop.
 - `workflows/` — the two workflow templates + how to run them.
@@ -130,6 +133,9 @@ gitignored).
   ≤3-round cap, advance-at-cap vs. rollback, the recurrence detector, the strict produce
   gate.
 - [docs/INTEGRITY.md](docs/INTEGRITY.md) — the mechanical invariants and why each exists.
+- [docs/HARNESS.md](docs/HARNESS.md) — subject-answer robustness: parser-strictness recovery,
+  bail detection + constrained re-query, and the exclude-not-guess rule (grounded in the
+  `study_ncd_convert` lesson).
 - [examples/nemotron_sg/README.md](examples/nemotron_sg/README.md) — a worked persona
   wiring.
 
